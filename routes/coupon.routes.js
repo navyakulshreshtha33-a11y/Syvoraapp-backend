@@ -384,7 +384,9 @@ module.exports = function (prisma) {
       const token = authHeader.split(' ')[1];
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
       const userId = Number(decoded?.id ?? decoded?.userId);
-      return Number.isInteger(userId) && userId > 0 ? { id: userId, role: decoded?.role } : null;
+      return Number.isInteger(userId) && userId > 0
+        ? { id: userId, role: decoded?.role }
+        : null;
     } catch {
       return null;
     }
@@ -410,46 +412,24 @@ module.exports = function (prisma) {
 
   function normalizeCoupon(raw, subtotal = 0, isRedeemed = false) {
     const code = String(raw?.code || '').trim().toUpperCase();
-    const discountPct = Number(raw?.discountPct ?? raw?.discountPercent ?? 0);
-    const maxDiscount =
-      raw?.maxDiscount !== undefined && raw?.maxDiscount !== null
-        ? Number(raw.maxDiscount)
-        : null;
-    const minOrderAmount = Number(raw?.minOrderAmount ?? raw?.minCartValue ?? 0);
+    const discountPct = Number(raw?.discountPct ?? 0);
     const usageLimit = Number(raw?.usageLimit ?? 0);
     const usedCount = Number(raw?.usedCount ?? 0);
     const isActive = raw?.isActive !== false;
 
-    const now = Date.now();
-    const expiresAt = raw?.expiresAt ? new Date(raw.expiresAt).getTime() : null;
-    const isExpired = expiresAt !== null && !Number.isNaN(expiresAt) && expiresAt < now;
     const isLimitReached = usageLimit > 0 && usedCount >= usageLimit;
-    const meetsMinOrder = subtotal <= 0 || subtotal >= minOrderAmount;
 
     let discountAmount = 0;
-    if (subtotal > 0 && discountPct > 0 && meetsMinOrder) {
-      discountAmount = (subtotal * discountPct) / 100;
-      if (maxDiscount !== null && maxDiscount > 0) {
-        discountAmount = Math.min(discountAmount, maxDiscount);
-      }
-      discountAmount = Math.min(discountAmount, subtotal);
-      discountAmount = Number(discountAmount.toFixed(2));
+    if (subtotal > 0 && discountPct > 0) {
+      discountAmount = Number(Math.min((subtotal * discountPct) / 100, subtotal).toFixed(2));
     }
 
-    const eligible =
-      isActive && !isRedeemed && !isExpired && !isLimitReached && meetsMinOrder;
+    const eligible = isActive && !isRedeemed && !isLimitReached;
 
     let ineligibleReason = null;
     if (!isActive) ineligibleReason = 'Coupon is currently inactive';
     else if (isRedeemed) ineligibleReason = 'Already redeemed on this account';
-    else if (isExpired) ineligibleReason = 'Coupon has expired';
     else if (isLimitReached) ineligibleReason = 'Coupon usage limit reached';
-    else if (!meetsMinOrder) {
-      ineligibleReason = `Add ₹${Math.max(
-        0,
-        Math.ceil(minOrderAmount - subtotal)
-      ).toLocaleString('en-IN')} more to unlock`;
-    }
 
     const remainingUses = usageLimit > 0 ? Math.max(0, usageLimit - usedCount) : null;
 
@@ -457,25 +437,22 @@ module.exports = function (prisma) {
       id: raw?.id ?? code,
       code,
       discountPct,
-      maxDiscount,
-      minOrderAmount,
+      minOrderAmount: 0,
+      maxDiscount: null,
       usageLimit,
       usedCount,
       remainingUses,
-      expiresAt: raw?.expiresAt ?? null,
+      expiresAt: null,
       isActive,
       isRedeemed,
-      isExpired,
+      isExpired: false,
       isLimitReached,
-      meetsMinOrder,
+      meetsMinOrder: true,
       eligible,
       isUsable: eligible,
       ineligibleReason,
       statusReason:
-        ineligibleReason ||
-        (minOrderAmount > 0
-          ? `Flat ${discountPct}% OFF on orders above ₹${minOrderAmount.toLocaleString('en-IN')}`
-          : `Flat ${discountPct}% OFF on eligible Syvora orders`),
+        ineligibleReason || `Flat ${discountPct}% OFF on eligible Syvora orders`,
       estimatedSavings: eligible ? discountAmount : 0,
       estimatedDiscount: eligible ? discountAmount : 0,
     };
@@ -502,12 +479,9 @@ module.exports = function (prisma) {
       const user = getOptionalUser(req);
       const redeemedIds = await findRedeemedCouponIds(user?.id);
 
-      let rows = [];
-      if (prisma?.coupon?.findMany) {
-        rows = await prisma.coupon.findMany({
-          orderBy: { id: 'desc' },
-        });
-      }
+      const rows = await prisma.coupon.findMany({
+        orderBy: { id: 'desc' },
+      });
 
       const normalized = rows
         .map((r) => normalizeCoupon(r, subtotal, redeemedIds.has(r.id)))
@@ -527,7 +501,7 @@ module.exports = function (prisma) {
       });
     } catch (error) {
       console.error('GET /coupons error:', error);
-      return res.status(500).json({ error: 'Failed to load coupons' });
+      return res.status(500).json({ error: error?.message || 'Failed to load coupons' });
     }
   });
 
@@ -537,10 +511,6 @@ module.exports = function (prisma) {
 
     if (!cleanCode) {
       return res.status(400).json({ valid: false, error: 'Please enter a coupon code' });
-    }
-
-    if (!prisma?.coupon?.findFirst) {
-      return res.status(404).json({ valid: false, error: 'Coupon service unavailable' });
     }
 
     const coupon = await prisma.coupon.findFirst({
@@ -584,13 +554,12 @@ module.exports = function (prisma) {
     });
   }
 
-  // POST /api/coupons/apply & POST /api/coupons/validate
   router.post('/apply', async (req, res) => {
     try {
       return await evaluateCouponCode(req, res);
     } catch (error) {
       console.error('POST /coupons/apply error:', error);
-      return res.status(500).json({ valid: false, error: 'Could not apply coupon' });
+      return res.status(500).json({ valid: false, error: error?.message || 'Could not apply coupon' });
     }
   });
 
@@ -599,7 +568,7 @@ module.exports = function (prisma) {
       return await evaluateCouponCode(req, res);
     } catch (error) {
       console.error('POST /coupons/validate error:', error);
-      return res.status(500).json({ valid: false, error: 'Could not validate coupon' });
+      return res.status(500).json({ valid: false, error: error?.message || 'Could not validate coupon' });
     }
   });
 
@@ -609,14 +578,7 @@ module.exports = function (prisma) {
       await verifyAdmin(req);
       const code = String(req.body?.code || '').trim().toUpperCase();
       const discountPct = Number(req.body?.discountPct);
-      const usageLimit = Number(req.body?.usageLimit ?? 100);
-      const minOrderAmount = Number(req.body?.minOrderAmount ?? 0);
-      const maxDiscount =
-        req.body?.maxDiscount !== undefined &&
-        req.body?.maxDiscount !== null &&
-        req.body?.maxDiscount !== ''
-          ? Number(req.body?.maxDiscount)
-          : null;
+      const usageLimit = Number(req.body?.usageLimit ?? 5);
 
       if (!code) {
         return res.status(400).json({ error: 'Coupon code is required' });
@@ -634,12 +596,6 @@ module.exports = function (prisma) {
           discountPct,
           usageLimit,
           usedCount: 0,
-          minOrderAmount:
-            Number.isFinite(minOrderAmount) && minOrderAmount > 0 ? minOrderAmount : 0,
-          maxDiscount:
-            maxDiscount !== null && Number.isFinite(maxDiscount) && maxDiscount > 0
-              ? maxDiscount
-              : null,
           isActive: req.body?.isActive !== false,
         },
       });
@@ -660,7 +616,7 @@ module.exports = function (prisma) {
         return res.status(409).json({ error: 'Coupon code already exists' });
       }
       console.error('POST /coupons error:', error);
-      return res.status(500).json({ error: 'Failed to create coupon' });
+      return res.status(500).json({ error: error?.message || 'Failed to create coupon' });
     }
   });
 
@@ -695,7 +651,7 @@ module.exports = function (prisma) {
         return res.status(403).json({ error: error.message });
       }
       console.error('PATCH /coupons/:id/toggle error:', error);
-      return res.status(500).json({ error: 'Failed to toggle coupon' });
+      return res.status(500).json({ error: error?.message || 'Failed to toggle coupon' });
     }
   });
 

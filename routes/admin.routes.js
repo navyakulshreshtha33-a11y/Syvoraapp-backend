@@ -1819,7 +1819,8 @@ module.exports = function (prisma, sendNotification) {
               isOutOfStock: true,
               vibeTag: true,
               brand: { select: { name: true } },
-              images: { select: { url: true }, take: 1 }
+              category: { select: { name: true } },
+              images: { orderBy: { sortOrder: 'asc' }, take: 1, select: { imageUrl: true } }
             },
             orderBy: { stock: 'asc' }
           });
@@ -1836,7 +1837,8 @@ module.exports = function (prisma, sendNotification) {
 
           outOfStockCount = outOfStockProducts.length;
           lowStockOnlyCount = lowStockProducts.length;
-        } catch {
+        } catch (stockErr) {
+          console.error("⚠️ Stock analytics query warning:", stockErr.message);
           outOfStockCount = 0;
           lowStockOnlyCount = 0;
           outOfStockProducts = [];
