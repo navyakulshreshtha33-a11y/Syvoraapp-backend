@@ -1803,18 +1803,48 @@ module.exports = function (prisma, sendNotification) {
         })
         .filter(Boolean);
 
-      let lowStockCount = 0;
-      if (prisma.product?.count) {
+      let outOfStockCount = 0;
+      let lowStockOnlyCount = 0;
+      let outOfStockProducts = [];
+      let lowStockProducts = [];
+
+      if (prisma.product?.findMany) {
         try {
-          lowStockCount = await prisma.product.count({
-            where: {
-              OR: [{ isOutOfStock: true }, { stock: { lte: 3 } }]
-            }
+          const allProducts = await prisma.product.findMany({
+            select: {
+              id: true,
+              name: true,
+              price: true,
+              stock: true,
+              isOutOfStock: true,
+              vibeTag: true,
+              brand: { select: { name: true } },
+              images: { select: { url: true }, take: 1 }
+            },
+            orderBy: { stock: 'asc' }
           });
+
+          outOfStockProducts = allProducts.filter(
+            (p) => Boolean(p.isOutOfStock) || Number(p.stock ?? 0) <= 0
+          );
+          lowStockProducts = allProducts.filter(
+            (p) =>
+              !Boolean(p.isOutOfStock) &&
+              Number(p.stock ?? 0) > 0 &&
+              Number(p.stock ?? 0) <= 3
+          );
+
+          outOfStockCount = outOfStockProducts.length;
+          lowStockOnlyCount = lowStockProducts.length;
         } catch {
-          lowStockCount = 0;
+          outOfStockCount = 0;
+          lowStockOnlyCount = 0;
+          outOfStockProducts = [];
+          lowStockProducts = [];
         }
       }
+
+      const lowStockCount = outOfStockCount + lowStockOnlyCount;
 
       res.json({
         success: true,
@@ -1831,7 +1861,11 @@ module.exports = function (prisma, sendNotification) {
           categorySales,
           garmentInsights,
           orderStatusCounts,
-          lowStockCount
+          lowStockCount,
+          outOfStockCount,
+          lowStockOnlyCount,
+          outOfStockProducts,
+          lowStockProducts
         }
       });
     } catch (error) {
