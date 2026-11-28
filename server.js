@@ -2231,7 +2231,12 @@ try {
   paymentRoutes = require('./routes/payment.routes')(prisma, resend);
   console.log("✅ Payment Routes Loaded Successfully");
 
-  const couponFn = require('./routes/coupon.routes');
+  let couponFn = null;
+  try {
+    couponFn = require('./routes/coupon.routes');
+  } catch {
+    couponFn = require('./routes/coupons.routes');
+  }
   couponRoutes = typeof couponFn === 'function' ? couponFn(prisma) : couponFn;
   console.log("✅ Coupon Routes Loaded Successfully");
 
@@ -2271,8 +2276,10 @@ if (vtoRoutes) app.use('/api/vto', vtoLimiter, vtoRoutes);
 if (garmentRoutes) app.use('/api/garments', garmentRoutes);
 if (fitRoutes) app.use('/api/fit', fitRoutes);
 if (paymentRoutes) app.use('/api/payment', paymentRoutes);
-if (couponRoutes) app.use('/api/coupon', couponRoutes);
-if (couponRoutes) app.use('/api/coupons', couponRoutes);
+if (couponRoutes) {
+  app.use('/api/coupon', couponRoutes);
+  app.use('/api/coupons', couponRoutes);
+}
 if (adminRoutes) app.use('/api', adminRoutes);
 
 // 🚀 MOUNT 3 NEW FEATURE ROUTES
