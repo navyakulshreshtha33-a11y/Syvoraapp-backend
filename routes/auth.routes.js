@@ -1167,50 +1167,56 @@ module.exports = (prisma, resend, generateToken) => {
   });
 
   router.post('/login', async (req, res) => {
-    try {
-      const ip = req.ip;
-      if (!checkLoginBlock(ip)) return res.status(429).json({ error: "Too many failed attempts, try after 15 min" });
-
-      const parsed = loginSchema.safeParse(req.body);
-      if (!parsed.success) return res.status(400).json({ error: "Invalid data" });
-      const { email, password } = parsed.data;
-
-      const user = await prisma.user.findUnique({ where: { email }, include: { profile: true } });
-      if (!user) {
-        const rec = loginFailMap.get(ip) || { count: 0 };
-        rec.count++;
-        if (rec.count >= 5) rec.blockUntil = Date.now() + 15 * 60 * 1000;
-        loginFailMap.set(ip, rec);
-        return res.status(400).json({ error: "Invalid email or password" });
-      }
-      const isPasswordValid = await bcrypt.compare(password, user.password);
-      if (!isPasswordValid) {
-        const rec = loginFailMap.get(ip) || { count: 0 };
-        rec.count++;
-        if (rec.count >= 5) rec.blockUntil = Date.now() + 15 * 60 * 1000;
-        loginFailMap.set(ip, rec);
-        return res.status(400).json({ error: "Invalid email or password" });
-      }
-      loginFailMap.delete(ip);
-      const token = generateToken(user.id, user.email, user.role);
-      res.json({
-        message: "Login successful!",
-        token,
-        user: {
-          id: user.id,
-          email: user.email,
-          name: user.profile?.name,
-          phone: user.profile?.phone,
-          role: user.role
-        }
-      });
-    } catch (error) {
-      console.error("Login Error:", error.message);
-      res.status(500).json({ error: "Internal Server Error" });
+  try {
+    const ip = req.ip;
+    if (!checkLoginBlock(ip)) {
+      return res.status(429).json({ error: "Too many failed attempts, try after 15 min" });
     }
-  });
 
-  // --- SAVE / UPDATE FCM PUSH TOKEN ---
+    const parsed = loginSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: "Invalid data" });
+    }
+    const { email, password } = parsed.data;
+
+    const user = await prisma.user.findUnique({ where: { email }, include: { profile: true } });
+    if (!user) {
+      const rec = loginFailMap.get(ip) || { count: 0 };
+      rec.count++;
+      if (rec.count >= 5) rec.blockUntil = Date.now() + 15 * 60 * 1000;
+      loginFailMap.set(ip, rec);
+      return res.status(400).json({ error: "Invalid email or password" });
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+      const rec = loginFailMap.get(ip) || { count: 0 };
+      rec.count++;
+      if (rec.count >= 5) rec.blockUntil = Date.now() + 15 * 60 * 1000;
+      loginFailMap.set(ip, rec);
+      return res.status(400).json({ error: "Invalid email or password" });
+    }
+
+    loginFailMap.delete(ip);
+    const token = generateToken(user.id, user.email, user.role);
+    res.json({
+      message: "Login successful!",
+      token,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.profile?.name,
+        phone: user.profile?.phone,
+        role: user.role
+      }
+    });
+  } catch (error) {
+    console.error("Login Error:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+  // --
+  // - SAVE / UPDATE FCM PUSH TOKEN ---
   router.post('/fcm-token', async (req, res) => {
     try {
       const authHeader = req.headers.authorization;
