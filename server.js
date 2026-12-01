@@ -2022,6 +2022,7 @@ async function deliverPushToToken(uid, token, notificationId, title, message, or
 }
 
 async function sendUserNotification({ userId, audience = 'USER', title, message, orderId = null, productId = null }) {
+  console.log("📩 sendUserNotification hit:", { userId, audience, title });
   try {
     const safeTitle = String(title || '').slice(0, 140);
     const safeMessage = String(message || '').slice(0, 500);
