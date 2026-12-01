@@ -43520,12 +43520,14 @@ export namespace Prisma {
   export type EventPlannerAvgAggregateOutputType = {
     id: number | null
     userId: number | null
+    urgentReminderCount: number | null
     lateWindowSentCount: number | null
   }
 
   export type EventPlannerSumAggregateOutputType = {
     id: number | null
     userId: number | null
+    urgentReminderCount: number | null
     lateWindowSentCount: number | null
   }
 
@@ -43537,6 +43539,7 @@ export namespace Prisma {
     vibeTag: string | null
     reminderSent: boolean | null
     lastReminderAt: Date | null
+    urgentReminderCount: number | null
     lateWindowSentCount: number | null
     createdAt: Date | null
   }
@@ -43549,6 +43552,7 @@ export namespace Prisma {
     vibeTag: string | null
     reminderSent: boolean | null
     lastReminderAt: Date | null
+    urgentReminderCount: number | null
     lateWindowSentCount: number | null
     createdAt: Date | null
   }
@@ -43561,6 +43565,7 @@ export namespace Prisma {
     vibeTag: number
     reminderSent: number
     lastReminderAt: number
+    urgentReminderCount: number
     lateWindowSentCount: number
     createdAt: number
     _all: number
@@ -43570,12 +43575,14 @@ export namespace Prisma {
   export type EventPlannerAvgAggregateInputType = {
     id?: true
     userId?: true
+    urgentReminderCount?: true
     lateWindowSentCount?: true
   }
 
   export type EventPlannerSumAggregateInputType = {
     id?: true
     userId?: true
+    urgentReminderCount?: true
     lateWindowSentCount?: true
   }
 
@@ -43587,6 +43594,7 @@ export namespace Prisma {
     vibeTag?: true
     reminderSent?: true
     lastReminderAt?: true
+    urgentReminderCount?: true
     lateWindowSentCount?: true
     createdAt?: true
   }
@@ -43599,6 +43607,7 @@ export namespace Prisma {
     vibeTag?: true
     reminderSent?: true
     lastReminderAt?: true
+    urgentReminderCount?: true
     lateWindowSentCount?: true
     createdAt?: true
   }
@@ -43611,6 +43620,7 @@ export namespace Prisma {
     vibeTag?: true
     reminderSent?: true
     lastReminderAt?: true
+    urgentReminderCount?: true
     lateWindowSentCount?: true
     createdAt?: true
     _all?: true
@@ -43710,6 +43720,7 @@ export namespace Prisma {
     vibeTag: string
     reminderSent: boolean
     lastReminderAt: Date | null
+    urgentReminderCount: number
     lateWindowSentCount: number
     createdAt: Date
     _count: EventPlannerCountAggregateOutputType | null
@@ -43741,6 +43752,7 @@ export namespace Prisma {
     vibeTag?: boolean
     reminderSent?: boolean
     lastReminderAt?: boolean
+    urgentReminderCount?: boolean
     lateWindowSentCount?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -43754,6 +43766,7 @@ export namespace Prisma {
     vibeTag?: boolean
     reminderSent?: boolean
     lastReminderAt?: boolean
+    urgentReminderCount?: boolean
     lateWindowSentCount?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -43767,6 +43780,7 @@ export namespace Prisma {
     vibeTag?: boolean
     reminderSent?: boolean
     lastReminderAt?: boolean
+    urgentReminderCount?: boolean
     lateWindowSentCount?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -43780,11 +43794,12 @@ export namespace Prisma {
     vibeTag?: boolean
     reminderSent?: boolean
     lastReminderAt?: boolean
+    urgentReminderCount?: boolean
     lateWindowSentCount?: boolean
     createdAt?: boolean
   }
 
-  export type EventPlannerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "eventName" | "eventDate" | "vibeTag" | "reminderSent" | "lastReminderAt" | "lateWindowSentCount" | "createdAt", ExtArgs["result"]["eventPlanner"]>
+  export type EventPlannerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "eventName" | "eventDate" | "vibeTag" | "reminderSent" | "lastReminderAt" | "urgentReminderCount" | "lateWindowSentCount" | "createdAt", ExtArgs["result"]["eventPlanner"]>
   export type EventPlannerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -43808,6 +43823,7 @@ export namespace Prisma {
       vibeTag: string
       reminderSent: boolean
       lastReminderAt: Date | null
+      urgentReminderCount: number
       lateWindowSentCount: number
       createdAt: Date
     }, ExtArgs["result"]["eventPlanner"]>
@@ -44241,6 +44257,7 @@ export namespace Prisma {
     readonly vibeTag: FieldRef<"EventPlanner", 'String'>
     readonly reminderSent: FieldRef<"EventPlanner", 'Boolean'>
     readonly lastReminderAt: FieldRef<"EventPlanner", 'DateTime'>
+    readonly urgentReminderCount: FieldRef<"EventPlanner", 'Int'>
     readonly lateWindowSentCount: FieldRef<"EventPlanner", 'Int'>
     readonly createdAt: FieldRef<"EventPlanner", 'DateTime'>
   }
@@ -52199,6 +52216,7 @@ export namespace Prisma {
     vibeTag: 'vibeTag',
     reminderSent: 'reminderSent',
     lastReminderAt: 'lastReminderAt',
+    urgentReminderCount: 'urgentReminderCount',
     lateWindowSentCount: 'lateWindowSentCount',
     createdAt: 'createdAt'
   };
@@ -55041,6 +55059,7 @@ export namespace Prisma {
     vibeTag?: StringFilter<"EventPlanner"> | string
     reminderSent?: BoolFilter<"EventPlanner"> | boolean
     lastReminderAt?: DateTimeNullableFilter<"EventPlanner"> | Date | string | null
+    urgentReminderCount?: IntFilter<"EventPlanner"> | number
     lateWindowSentCount?: IntFilter<"EventPlanner"> | number
     createdAt?: DateTimeFilter<"EventPlanner"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -55054,6 +55073,7 @@ export namespace Prisma {
     vibeTag?: SortOrder
     reminderSent?: SortOrder
     lastReminderAt?: SortOrderInput | SortOrder
+    urgentReminderCount?: SortOrder
     lateWindowSentCount?: SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -55070,6 +55090,7 @@ export namespace Prisma {
     vibeTag?: StringFilter<"EventPlanner"> | string
     reminderSent?: BoolFilter<"EventPlanner"> | boolean
     lastReminderAt?: DateTimeNullableFilter<"EventPlanner"> | Date | string | null
+    urgentReminderCount?: IntFilter<"EventPlanner"> | number
     lateWindowSentCount?: IntFilter<"EventPlanner"> | number
     createdAt?: DateTimeFilter<"EventPlanner"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -55083,6 +55104,7 @@ export namespace Prisma {
     vibeTag?: SortOrder
     reminderSent?: SortOrder
     lastReminderAt?: SortOrderInput | SortOrder
+    urgentReminderCount?: SortOrder
     lateWindowSentCount?: SortOrder
     createdAt?: SortOrder
     _count?: EventPlannerCountOrderByAggregateInput
@@ -55103,6 +55125,7 @@ export namespace Prisma {
     vibeTag?: StringWithAggregatesFilter<"EventPlanner"> | string
     reminderSent?: BoolWithAggregatesFilter<"EventPlanner"> | boolean
     lastReminderAt?: DateTimeNullableWithAggregatesFilter<"EventPlanner"> | Date | string | null
+    urgentReminderCount?: IntWithAggregatesFilter<"EventPlanner"> | number
     lateWindowSentCount?: IntWithAggregatesFilter<"EventPlanner"> | number
     createdAt?: DateTimeWithAggregatesFilter<"EventPlanner"> | Date | string
   }
@@ -58216,6 +58239,7 @@ export namespace Prisma {
     vibeTag: string
     reminderSent?: boolean
     lastReminderAt?: Date | string | null
+    urgentReminderCount?: number
     lateWindowSentCount?: number
     createdAt?: Date | string
     user: UserCreateNestedOneWithoutEventsInput
@@ -58229,6 +58253,7 @@ export namespace Prisma {
     vibeTag: string
     reminderSent?: boolean
     lastReminderAt?: Date | string | null
+    urgentReminderCount?: number
     lateWindowSentCount?: number
     createdAt?: Date | string
   }
@@ -58239,6 +58264,7 @@ export namespace Prisma {
     vibeTag?: StringFieldUpdateOperationsInput | string
     reminderSent?: BoolFieldUpdateOperationsInput | boolean
     lastReminderAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urgentReminderCount?: IntFieldUpdateOperationsInput | number
     lateWindowSentCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutEventsNestedInput
@@ -58252,6 +58278,7 @@ export namespace Prisma {
     vibeTag?: StringFieldUpdateOperationsInput | string
     reminderSent?: BoolFieldUpdateOperationsInput | boolean
     lastReminderAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urgentReminderCount?: IntFieldUpdateOperationsInput | number
     lateWindowSentCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58264,6 +58291,7 @@ export namespace Prisma {
     vibeTag: string
     reminderSent?: boolean
     lastReminderAt?: Date | string | null
+    urgentReminderCount?: number
     lateWindowSentCount?: number
     createdAt?: Date | string
   }
@@ -58274,6 +58302,7 @@ export namespace Prisma {
     vibeTag?: StringFieldUpdateOperationsInput | string
     reminderSent?: BoolFieldUpdateOperationsInput | boolean
     lastReminderAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urgentReminderCount?: IntFieldUpdateOperationsInput | number
     lateWindowSentCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58286,6 +58315,7 @@ export namespace Prisma {
     vibeTag?: StringFieldUpdateOperationsInput | string
     reminderSent?: BoolFieldUpdateOperationsInput | boolean
     lastReminderAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urgentReminderCount?: IntFieldUpdateOperationsInput | number
     lateWindowSentCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58590,7 +58620,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -58619,7 +58649,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -58696,7 +58726,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -61046,6 +61076,7 @@ export namespace Prisma {
     vibeTag?: SortOrder
     reminderSent?: SortOrder
     lastReminderAt?: SortOrder
+    urgentReminderCount?: SortOrder
     lateWindowSentCount?: SortOrder
     createdAt?: SortOrder
   }
@@ -61053,6 +61084,7 @@ export namespace Prisma {
   export type EventPlannerAvgOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    urgentReminderCount?: SortOrder
     lateWindowSentCount?: SortOrder
   }
 
@@ -61064,6 +61096,7 @@ export namespace Prisma {
     vibeTag?: SortOrder
     reminderSent?: SortOrder
     lastReminderAt?: SortOrder
+    urgentReminderCount?: SortOrder
     lateWindowSentCount?: SortOrder
     createdAt?: SortOrder
   }
@@ -61076,6 +61109,7 @@ export namespace Prisma {
     vibeTag?: SortOrder
     reminderSent?: SortOrder
     lastReminderAt?: SortOrder
+    urgentReminderCount?: SortOrder
     lateWindowSentCount?: SortOrder
     createdAt?: SortOrder
   }
@@ -61083,6 +61117,7 @@ export namespace Prisma {
   export type EventPlannerSumOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    urgentReminderCount?: SortOrder
     lateWindowSentCount?: SortOrder
   }
 
@@ -65075,6 +65110,7 @@ export namespace Prisma {
     vibeTag: string
     reminderSent?: boolean
     lastReminderAt?: Date | string | null
+    urgentReminderCount?: number
     lateWindowSentCount?: number
     createdAt?: Date | string
   }
@@ -65086,6 +65122,7 @@ export namespace Prisma {
     vibeTag: string
     reminderSent?: boolean
     lastReminderAt?: Date | string | null
+    urgentReminderCount?: number
     lateWindowSentCount?: number
     createdAt?: Date | string
   }
@@ -65138,7 +65175,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -65165,7 +65202,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -65626,6 +65663,7 @@ export namespace Prisma {
     vibeTag?: StringFilter<"EventPlanner"> | string
     reminderSent?: BoolFilter<"EventPlanner"> | boolean
     lastReminderAt?: DateTimeNullableFilter<"EventPlanner"> | Date | string | null
+    urgentReminderCount?: IntFilter<"EventPlanner"> | number
     lateWindowSentCount?: IntFilter<"EventPlanner"> | number
     createdAt?: DateTimeFilter<"EventPlanner"> | Date | string
   }
@@ -69186,7 +69224,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -69213,7 +69251,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -69580,7 +69618,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -69607,7 +69645,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -73423,6 +73461,7 @@ export namespace Prisma {
     vibeTag: string
     reminderSent?: boolean
     lastReminderAt?: Date | string | null
+    urgentReminderCount?: number
     lateWindowSentCount?: number
     createdAt?: Date | string
   }
@@ -73449,7 +73488,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -73763,6 +73802,7 @@ export namespace Prisma {
     vibeTag?: StringFieldUpdateOperationsInput | string
     reminderSent?: BoolFieldUpdateOperationsInput | boolean
     lastReminderAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urgentReminderCount?: IntFieldUpdateOperationsInput | number
     lateWindowSentCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -73774,6 +73814,7 @@ export namespace Prisma {
     vibeTag?: StringFieldUpdateOperationsInput | string
     reminderSent?: BoolFieldUpdateOperationsInput | boolean
     lastReminderAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urgentReminderCount?: IntFieldUpdateOperationsInput | number
     lateWindowSentCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -73785,6 +73826,7 @@ export namespace Prisma {
     vibeTag?: StringFieldUpdateOperationsInput | string
     reminderSent?: BoolFieldUpdateOperationsInput | boolean
     lastReminderAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urgentReminderCount?: IntFieldUpdateOperationsInput | number
     lateWindowSentCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -75096,7 +75138,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null
@@ -75220,7 +75262,7 @@ export namespace Prisma {
     quantity?: number
     refundAmount?: number
     status?: string
-    paymentMode: string
+    paymentMode?: string
     payoutMethod?: string | null
     payoutDetails?: NullableJsonNullValueInput | InputJsonValue
     gatewayRefundId?: string | null

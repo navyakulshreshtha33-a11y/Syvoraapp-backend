@@ -548,6 +548,7 @@ model EventPlanner {
   vibeTag             String
   reminderSent        Boolean   @default(false)
   lastReminderAt      DateTime?
+  urgentReminderCount Int       @default(0)
   lateWindowSentCount Int       @default(0)
   createdAt           DateTime  @default(now())
   user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -633,7 +634,7 @@ model ReturnRequest {
   quantity        Int       @default(1)
   refundAmount    Float     @default(0)
   status          String    @default("REQUESTED")
-  paymentMode     String
+  paymentMode     String    @default("ORIGINAL")
   payoutMethod    String?
   payoutDetails   Json?
   gatewayRefundId String?

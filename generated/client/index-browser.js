@@ -495,6 +495,7 @@ exports.Prisma.EventPlannerScalarFieldEnum = {
   vibeTag: 'vibeTag',
   reminderSent: 'reminderSent',
   lastReminderAt: 'lastReminderAt',
+  urgentReminderCount: 'urgentReminderCount',
   lateWindowSentCount: 'lateWindowSentCount',
   createdAt: 'createdAt'
 };
