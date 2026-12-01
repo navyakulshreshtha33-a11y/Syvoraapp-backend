@@ -336,7 +336,7 @@ model Order {
   subtotal             Float           @default(0)
   gstAmount            Float           @default(0)
   deliveryFee          Float           @default(0)
-  codFee               Float           @default(0)
+  codFee               Float           @default(10)
   totalAmount          Float
   roomId               String?
   room                 ShoppingRoom?   @relation(fields: [roomId], references: [id], onDelete: SetNull)
