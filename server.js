@@ -1967,6 +1967,7 @@ function extractEventMetaFromMessage(text) {
 }
 
 async function deliverPushToToken(uid, token, notificationId, title, message, orderId, productId, imageUrl = null, eventMeta = null) {
+  console.log(`🔔 deliverPushToToken called: uid=${uid}, hasToken=${Boolean(token)}, len=${token ? token.length : 0}`);
   if (!firebaseMessaging) {
     console.log(`ℹ️ FCM skipped for user=${uid}: firebaseMessaging not initialized`);
     return;
