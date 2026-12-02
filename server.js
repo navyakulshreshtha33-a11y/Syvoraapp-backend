@@ -1844,6 +1844,21 @@ const { Resend } = require('resend');
 
 const app = express();
 app.locals.firebaseMessaging = null;
+try {
+  const { initializeApp, cert, getApps } = require("firebase-admin/app");
+  const { getMessaging } = require("firebase-admin/messaging");
+  const rawServiceAccount = (process.env.FIREBASE_SERVICE_ACCOUNT_JSON || "").trim();
+  if (rawServiceAccount) {
+    const parsedCert = JSON.parse(rawServiceAccount);
+    if (parsedCert && typeof parsedCert === "object" && parsedCert.private_key) {
+      parsedCert.private_key = String(parsedCert.private_key).replace(/\\n/g, "\n");
+    }
+    const fbApp = getApps()[0] || initializeApp({ credential: cert(parsedCert) });
+    app.locals.firebaseMessaging = getMessaging(fbApp);
+  }
+} catch (fbErr) {
+  console.warn("Firebase messaging init skipped:", fbErr && fbErr.message ? fbErr.message : fbErr);
+}
 const server = http.createServer(app);
 
 // ⚡ Socket.io Setup with CORS
