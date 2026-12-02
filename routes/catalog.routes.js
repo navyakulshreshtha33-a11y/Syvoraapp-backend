@@ -2711,7 +2711,7 @@ module.exports = (prisma, verifyAdmin, transporter) => {
           console.log(`🔔 Pending Notify-Me alerts for product=${productId}:`, pendingAlerts.length);
 
           if (pendingAlerts.length > 0) {
-            const messagingClient = getFirebaseMessagingSafe();
+            const messagingClient = getFirebaseMessagingSafe(req);
             restockDebug.hasMessagingClient = Boolean(messagingClient);
             if (!messagingClient) {
               console.warn('⚠️ Firebase messaging client is null in catalog.routes.js');
@@ -2963,77 +2963,14 @@ module.exports = (prisma, verifyAdmin, transporter) => {
         return res.status(403).json({ error: 'Access denied' });
       }
 
-      await prisma.notification.update({
+      const updatedNotif = await prisma.notification.update({
         where: { id: notifId },
         data: { isRead: true },
       });
-      res.json({ success: true, message: 'Marked as read' });
+
+      res.json({ success: true, notification: updatedNotif });
     } catch (e) {
       if (isTokenError(e)) return res.status(401).json({ error: 'Unauthorized' });
-      res.status(500).json({ error: 'Internal Server Error' });
-    }
-  });
-
-  // GET PRODUCTS (With VibeTag Query Filter Support)
-  router.get('/products', async (req, res) => {
-    try {
-      const { categoryId, retailerId, brandId, vibeTag, search } = req.query;
-      const where = {};
-      if (categoryId && parsePositiveIntId(categoryId)) where.categoryId = Number(categoryId);
-      if (retailerId && parsePositiveIntId(retailerId)) where.retailerId = Number(retailerId);
-      if (brandId && parsePositiveIntId(brandId)) where.brandId = Number(brandId);
-      if (vibeTag) where.vibeTag = String(vibeTag).trim().slice(0, 40);
-      if (search) {
-        const safeSearch = String(search).trim().slice(0, 50);
-        if (safeSearch) where.name = { contains: safeSearch, mode: 'insensitive' };
-      }
-
-      const products = await prisma.product.findMany({
-        where,
-        include: { brand: true, retailer: true, category: true, images: true, sizeCharts: true },
-        orderBy: { createdAt: 'desc' },
-      });
-      res.json(products);
-    } catch (e) {
-      res.status(500).json({ error: 'Internal Server Error' });
-    }
-  });
-
-  router.get('/products/:id', async (req, res) => {
-    try {
-      const id = parsePositiveIntId(req.params.id);
-      if (!id) return res.status(400).json({ error: 'Invalid ID' });
-      const product = await prisma.product.findUnique({
-        where: { id },
-        include: { brand: true, retailer: true, category: true, images: true, sizeCharts: true },
-      });
-      if (!product) return res.status(404).json({ error: 'Product not found' });
-      res.json(product);
-    } catch (e) {
-      res.status(500).json({ error: 'Internal Server Error' });
-    }
-  });
-
-  router.delete('/products/:id', verifyAdmin, async (req, res) => {
-    try {
-      const productId = parsePositiveIntId(req.params.id);
-      if (!productId) return res.status(400).json({ error: 'Invalid ID' });
-      const existing = await prisma.product.findUnique({ where: { id: productId }, include: { images: true } });
-      if (!existing) return res.status(404).json({ error: 'Product not found' });
-      for (const img of existing.images) {
-        if (img.publicId) {
-          try {
-            await cloudinary.uploader.destroy(img.publicId);
-          } catch (e) {}
-        }
-      }
-      await prisma.productImage.deleteMany({ where: { productId } });
-      await prisma.productSizeChart.deleteMany({ where: { productId } });
-      await prisma.stockNotification.deleteMany({ where: { productId } });
-      await prisma.product.delete({ where: { id: productId } });
-      res.json({ message: 'Product deleted!' });
-    } catch (error) {
-      if (isTokenError(error)) return res.status(401).json({ error: 'Unauthorized' });
       res.status(500).json({ error: 'Internal Server Error' });
     }
   });
