@@ -2711,7 +2711,7 @@ module.exports = (prisma, verifyAdmin, transporter) => {
           console.log(`🔔 Pending Notify-Me alerts for product=${productId}:`, pendingAlerts.length);
 
           if (pendingAlerts.length > 0) {
-            const messagingClient = getFirebaseMessagingSafe();
+            const messagingClient = getFirebaseMessagingSafe(req);
             restockDebug.hasMessagingClient = Boolean(messagingClient);
             if (!messagingClient) {
               console.warn('⚠️ Firebase messaging client is null in catalog.routes.js');
@@ -2878,6 +2878,7 @@ module.exports = (prisma, verifyAdmin, transporter) => {
       const bodyUserId =
         req.body?.userId && parsePositiveIntId(req.body.userId) ? Number(req.body.userId) : null;
       const resolvedUserId = bodyUserId || tryGetOptionalTokenUserId(req);
+      const incomingFcmToken = typeof req.body?.fcmToken === 'string' ? req.body.fcmToken.trim() : '';
 
       if (!email || !email.includes('@')) {
         return res.status(400).json({ error: 'Valid email is required' });
@@ -2885,6 +2886,15 @@ module.exports = (prisma, verifyAdmin, transporter) => {
 
       const product = await prisma.product.findUnique({ where: { id: productId } });
       if (!product) return res.status(404).json({ error: 'Product not found' });
+
+      if (resolvedUserId && incomingFcmToken) {
+        await prisma.user
+          .update({
+            where: { id: resolvedUserId },
+            data: { fcmToken: incomingFcmToken },
+          })
+          .catch(() => {});
+      }
 
       await prisma.stockNotification.upsert({
         where: { email_productId: { email, productId } },
