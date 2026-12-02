@@ -2500,9 +2500,9 @@ module.exports = (prisma, verifyAdmin, transporter) => {
 
   // PRODUCTS - EDIT / UPDATE ROUTE
   router.put('/products/:id', verifyAdmin, async (req, res) => {
-    console.log('🛠️ PUT /products/:id hit:', { productId, body: req.body });
     try {
       const productId = parsePositiveIntId(req.params.id);
+      console.log('🛠️ PUT /products/:id hit:', { productId, body: req.body });
       if (!productId) return res.status(400).json({ error: 'Invalid Product ID' });
 
       const existingProduct = await prisma.product.findUnique({
@@ -2685,17 +2685,30 @@ module.exports = (prisma, verifyAdmin, transporter) => {
         isOutOfStock: result.isOutOfStock,
       });
 
+      const restockDebug = {
+        wasOutOfStock,
+        isNowInStock,
+        pendingAlertsCount: 0,
+        hasMessagingClient: false,
+        fcmSentCount: 0,
+        emailSentCount: 0,
+        notes: [],
+      };
+
       if (wasOutOfStock && isNowInStock) {
         try {
           const pendingAlerts = await prisma.stockNotification.findMany({
             where: { productId, notified: false },
           });
+          restockDebug.pendingAlertsCount = pendingAlerts.length;
           console.log(`🔔 Pending Notify-Me alerts for product=${productId}:`, pendingAlerts.length);
 
           if (pendingAlerts.length > 0) {
             const messagingClient = getFirebaseMessagingSafe();
+            restockDebug.hasMessagingClient = Boolean(messagingClient);
             if (!messagingClient) {
               console.warn('⚠️ Firebase messaging client is null in catalog.routes.js');
+              restockDebug.notes.push('Firebase messaging client is null');
             }
 
             const productImageUrl = result.images?.[0]?.imageUrl || null;
@@ -2757,9 +2770,11 @@ module.exports = (prisma, verifyAdmin, transporter) => {
                           ...(createdNotifId ? { notificationId: String(createdNotifId) } : {}),
                         },
                       });
+                      restockDebug.fcmSentCount += 1;
                       console.log(`✅ Stock FCM sent to user=${targetUser.id} for product=${result.id}`);
                     } catch (fcmErr) {
                       const errCode = fcmErr?.code || fcmErr?.errorInfo?.code || '';
+                      restockDebug.notes.push(`FCM error user=${targetUser.id}: ${errCode || fcmErr.message}`);
                       if (
                         errCode === 'messaging/registration-token-not-registered' ||
                         errCode === 'messaging/invalid-registration-token'
@@ -2775,33 +2790,53 @@ module.exports = (prisma, verifyAdmin, transporter) => {
                         console.error(`⚠️ Stock FCM push warning for user=${targetUser.id}:`, fcmErr.message);
                       }
                     }
-                  } else {
+                  } else if (!targetUser?.fcmToken) {
+                    restockDebug.notes.push(`No fcmToken for user=${resolvedUserId}`);
                     console.log(`ℹ️ No fcmToken for Notify-Me alert id=${alert.id}, userId=${resolvedUserId}`);
                   }
                 } else {
+                  restockDebug.notes.push(`No userId found for email=${alert.email}`);
                   console.log(`ℹ️ No userId found for Notify-Me alert id=${alert.id} (${alert.email})`);
                 }
               } catch (innerErr) {
+                restockDebug.notes.push(`Inner alert error: ${innerErr?.message || innerErr}`);
                 console.error(`⚠️ Notify-Me loop error for alert id=${alert.id}:`, innerErr?.message || innerErr);
               }
 
-              if (transporter && process.env.EMAIL_USER && alert.email) {
+              if (transporter && alert.email) {
                 try {
-                  await transporter.sendMail({
-                    from: process.env.EMAIL_USER,
-                    to: alert.email,
-                    subject: `✨ Good News! ${result.name} is Back in Stock on Syvora!`,
-                    html: `
-                      <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
-                        <h2 style="color: #4A3024;">🎉 Item Wapas Stock Me Aa Gaya Hai!</h2>
-                        <p>Aapne jis product ke liye notify karne ko kaha tha, woh ab available hai:</p>
-                        <p><b>Product:</b> ${result.name}</p>
-                        <p><b>Price:</b> ₹${result.price}</p>
-                        <p>Jaldi karein, stock limited ho sakta hai!</p>
-                      </div>
-                    `,
-                  });
+                  const emailSubject = `✨ Good News! ${result.name} is Back in Stock on Syvora!`;
+                  const emailHtml = `
+                    <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
+                      <h2 style="color: #4A3024;">🎉 Item Wapas Stock Me Aa Gaya Hai!</h2>
+                      <p>Aapne jis product ke liye notify karne ko kaha tha, woh ab available hai:</p>
+                      <p><b>Product:</b> ${result.name}</p>
+                      <p><b>Price:</b> ₹${result.price}</p>
+                      <p>Jaldi karein, stock limited ho sakta hai!</p>
+                    </div>
+                  `;
+
+                  if (typeof transporter.emails?.send === 'function') {
+                    await transporter.emails.send({
+                      from: process.env.RESEND_FROM_EMAIL || process.env.EMAIL_FROM || 'Syvora <onboarding@resend.dev>',
+                      to: alert.email,
+                      subject: emailSubject,
+                      html: emailHtml,
+                    });
+                    restockDebug.emailSentCount += 1;
+                    console.log(`✅ Stock email sent via Resend to ${alert.email}`);
+                  } else if (typeof transporter.sendMail === 'function' && process.env.EMAIL_USER) {
+                    await transporter.sendMail({
+                      from: process.env.EMAIL_USER,
+                      to: alert.email,
+                      subject: emailSubject,
+                      html: emailHtml,
+                    });
+                    restockDebug.emailSentCount += 1;
+                    console.log(`✅ Stock email sent via SMTP to ${alert.email}`);
+                  }
                 } catch (mailErr) {
+                  restockDebug.notes.push(`Email error ${alert.email}: ${mailErr?.message || mailErr}`);
                   console.error(`Failed to send stock alert to ${alert.email}:`, mailErr);
                 }
               }
@@ -2813,15 +2848,16 @@ module.exports = (prisma, verifyAdmin, transporter) => {
             }
           }
         } catch (notifMainErr) {
+          restockDebug.notes.push(`notifMainErr: ${notifMainErr?.message || notifMainErr}`);
           console.error('Stock notification trigger error:', notifMainErr);
         }
       }
 
-      res.json({ message: 'Product updated successfully!', product: result });
+      res.json({ message: 'Product updated successfully!', product: result, restockDebug });
     } catch (error) {
       if (isTokenError(error)) return res.status(401).json({ error: 'Unauthorized' });
       console.error('UPDATE PRODUCT ERROR:', error);
-      res.status(500).json({ error: 'Internal Server Error' });
+      res.status(500).json({ error: error?.message || 'Internal Server Error' });
     }
   });
 
