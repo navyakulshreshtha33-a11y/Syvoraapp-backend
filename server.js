@@ -1843,6 +1843,7 @@ const { PrismaClient } = require('./generated/client');
 const { Resend } = require('resend');
 
 const app = express();
+app.locals.firebaseMessaging = null;
 const server = http.createServer(app);
 
 // ⚡ Socket.io Setup with CORS
@@ -1945,6 +1946,7 @@ try {
           credential: cert(serviceAccount),
         });
     firebaseMessaging = getMessaging(appInstance);
+    app.locals.firebaseMessaging = firebaseMessaging;
     console.log("✅ Firebase Admin initialized for FCM push");
   } else {
     console.log("ℹ️ FIREBASE_SERVICE_ACCOUNT_JSON not found in env");

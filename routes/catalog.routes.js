@@ -2193,15 +2193,22 @@ function tryGetOptionalTokenUserId(req) {
   }
 }
 
-function getFirebaseMessagingSafe() {
+function getFirebaseMessagingSafe(req = null) {
   try {
+    const fromAppLocals = req?.app?.locals?.firebaseMessaging;
+    if (fromAppLocals && typeof fromAppLocals.send === 'function') {
+      return fromAppLocals;
+    }
     const { getApps } = require('firebase-admin/app');
     const { getMessaging } = require('firebase-admin/messaging');
-    if (getApps().length > 0) {
-      return getMessaging(getApps()[0]);
+    const apps = getApps();
+    if (apps && apps.length > 0) {
+      return getMessaging(apps[0]);
     }
-  } catch (_) {}
-  return null;
+    return null;
+  } catch (e) {
+    return null;
+  }
 }
 
 function isTokenError(err) {
