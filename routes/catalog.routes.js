@@ -2500,6 +2500,7 @@ module.exports = (prisma, verifyAdmin, transporter) => {
 
   // PRODUCTS - EDIT / UPDATE ROUTE
   router.put('/products/:id', verifyAdmin, async (req, res) => {
+    console.log('🛠️ PUT /products/:id hit:', { productId, body: req.body });
     try {
       const productId = parsePositiveIntId(req.params.id);
       if (!productId) return res.status(400).json({ error: 'Invalid Product ID' });
