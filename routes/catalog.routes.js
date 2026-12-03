@@ -1868,14 +1868,14 @@
 //                           notification: {
 //                             title: notifTitle,
 //                             body: notifMessage,
-//                             ...(productImageUrl ? { imageUrl: String(productImageUrl) } : {}),
+//
 //                           },
 //                           android: {
 //                             priority: 'high',
 //                             notification: {
 //                               channelId: 'default',
 //                               sound: 'default',
-//                               ...(productImageUrl ? { imageUrl: String(productImageUrl) } : {}),
+//
 //                             },
 //                           },
 //                           data: {
@@ -2761,14 +2761,12 @@ module.exports = (prisma, verifyAdmin, transporter) => {
                         notification: {
                           title: notifTitle,
                           body: notifMessage,
-                          ...(productImageUrl ? { imageUrl: String(productImageUrl) } : {}),
                         },
                         android: {
                           priority: 'high',
                           notification: {
                             channelId: 'default',
                             sound: 'default',
-                            ...(productImageUrl ? { imageUrl: String(productImageUrl) } : {}),
                           },
                         },
                         data: {
