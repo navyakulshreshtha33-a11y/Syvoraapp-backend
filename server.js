@@ -2372,7 +2372,7 @@ app.use((err, req, res, next) => {
 // - > 5 days away: every ~36 hrs (har 1.5 din mein 1 baar)
 // - <= 5 days away: up to 2 times in that window (min 48 hrs apart)
 // -------------------------------------------------------------
-async function getMatchedInStockProduct(vibeTag) {
+async function getMatchedInStockProduct(vibeTag, excludeProductIds = []) {
   const cleanTag = String(vibeTag || '').trim();
   const candidates = await prisma.product.findMany({
     where: {
@@ -2394,15 +2394,25 @@ async function getMatchedInStockProduct(vibeTag) {
       sizeCharts: true,
     },
     orderBy: { createdAt: 'desc' },
-    take: 15,
+    take: 30,
   });
 
-  return (
-    candidates.find((p) => {
-      if (!Array.isArray(p.sizeCharts) || p.sizeCharts.length === 0) return true;
-      return p.sizeCharts.some((s) => s.inStock !== false && Number(s.stock ?? 0) > 0);
-    }) || null
-  );
+  const inStockList = candidates.filter((p) => {
+    if (!Array.isArray(p.sizeCharts) || p.sizeCharts.length === 0) return true;
+    return p.sizeCharts.some((s) => s.inStock !== false && Number(s.stock ?? 0) > 0);
+  });
+
+  if (inStockList.length === 0) return null;
+
+  const sentSet = new Set((excludeProductIds || []).map(Number));
+  const unseenProducts = inStockList.filter((p) => !sentSet.has(p.id));
+
+  // Koi naya product nahi bacha -> repeat nahi karna
+  if (unseenProducts.length === 0) {
+    return null;
+  }
+
+  return unseenProducts[0];
 }
 
 function shouldSendEventReminder(ev, now) {
@@ -2446,7 +2456,8 @@ async function processEventReminders() {
       const decision = shouldSendEventReminder(ev, now);
       if (!decision.send) continue;
 
-      const matchedProduct = await getMatchedInStockProduct(ev.vibeTag);
+      const sentIds = Array.isArray(ev.sentProductIds) ? ev.sentProductIds : [];
+      const matchedProduct = await getMatchedInStockProduct(ev.vibeTag, sentIds);
       if (!matchedProduct) continue;
 
       const encodedTag = encodeURIComponent(ev.vibeTag || '');
@@ -2461,25 +2472,20 @@ async function processEventReminders() {
         } left for ${ev.eventName}! Check this ${ev.vibeTag} look now. [EVT:${encodedTag}|${encodedEvent}]`,
       });
 
-      const baseUpdate = {
-        reminderSent: true,
-        lastReminderAt: now,
-      };
-      if (decision.isUrgent) {
-        baseUpdate.urgentReminderCount = Number(ev.urgentReminderCount || 0) + 1;
-      }
+      const updatedSentIds = [...sentIds.filter((id) => id !== matchedProduct.id), matchedProduct.id];
 
-      try {
-        await prisma.eventPlanner.update({
-          where: { id: ev.id },
-          data: baseUpdate,
-        });
-      } catch (updateErr) {
-        await prisma.eventPlanner.update({
-          where: { id: ev.id },
-          data: { reminderSent: true },
-        }).catch(() => {});
-      }
+      await prisma.eventPlanner.update({
+        where: { id: ev.id },
+        data: {
+          reminderSent: true,
+          lastReminderAt: now,
+          sentProductIds: updatedSentIds,
+          ...(decision.isUrgent
+            ? { urgentReminderCount: Number(ev.urgentReminderCount || 0) + 1 }
+            : {}),
+        },
+      });
+      console.log(`✅ Event reminder sent: eventId=${ev.id}, productId=${matchedProduct.id}`);
     }
   } catch (err) {
     console.error("⚠️ Event reminder job error:", err.message);

@@ -458,7 +458,20 @@ module.exports = function (prisma, sendNotification) {
           title: matchedProduct.name,
           message: `In stock for ${cleanName} (${formattedDate}) · ₹${matchedProduct.price}. Tap to shop! [EVT:${encodedTag}|${encodedEvent}]`
         });
+
+        
+      // ✅ YAHAN ADD KARNA HAI: first notification ke baad timestamp aur product ID save karo
+        await prisma.eventPlanner.update({
+          where: { id: newEvent.id },
+          data: {
+            reminderSent: true,
+            lastReminderAt: new Date(),
+            sentProductIds: [matchedProduct.id],
+          }
+        });
       }
+
+      
 
       res.status(201).json({
         success: true,
