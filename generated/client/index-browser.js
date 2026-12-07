@@ -506,6 +506,7 @@ exports.Prisma.ShoppingRoomScalarFieldEnum = {
   creatorId: 'creatorId',
   splitMode: 'splitMode',
   isActive: 'isActive',
+  expiresAt: 'expiresAt',
   createdAt: 'createdAt'
 };
 

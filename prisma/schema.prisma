@@ -564,6 +564,7 @@ model ShoppingRoom {
   creatorId Int
   splitMode String        @default("EQUAL")
   isActive  Boolean       @default(true)
+  expiresAt DateTime?
   createdAt DateTime      @default(now())
   members   RoomMember[]
   items     RoomItem[]

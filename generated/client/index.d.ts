@@ -44717,6 +44717,7 @@ export namespace Prisma {
     creatorId: number | null
     splitMode: string | null
     isActive: boolean | null
+    expiresAt: Date | null
     createdAt: Date | null
   }
 
@@ -44725,6 +44726,7 @@ export namespace Prisma {
     creatorId: number | null
     splitMode: string | null
     isActive: boolean | null
+    expiresAt: Date | null
     createdAt: Date | null
   }
 
@@ -44733,6 +44735,7 @@ export namespace Prisma {
     creatorId: number
     splitMode: number
     isActive: number
+    expiresAt: number
     createdAt: number
     _all: number
   }
@@ -44751,6 +44754,7 @@ export namespace Prisma {
     creatorId?: true
     splitMode?: true
     isActive?: true
+    expiresAt?: true
     createdAt?: true
   }
 
@@ -44759,6 +44763,7 @@ export namespace Prisma {
     creatorId?: true
     splitMode?: true
     isActive?: true
+    expiresAt?: true
     createdAt?: true
   }
 
@@ -44767,6 +44772,7 @@ export namespace Prisma {
     creatorId?: true
     splitMode?: true
     isActive?: true
+    expiresAt?: true
     createdAt?: true
     _all?: true
   }
@@ -44862,6 +44868,7 @@ export namespace Prisma {
     creatorId: number
     splitMode: string
     isActive: boolean
+    expiresAt: Date | null
     createdAt: Date
     _count: ShoppingRoomCountAggregateOutputType | null
     _avg: ShoppingRoomAvgAggregateOutputType | null
@@ -44889,6 +44896,7 @@ export namespace Prisma {
     creatorId?: boolean
     splitMode?: boolean
     isActive?: boolean
+    expiresAt?: boolean
     createdAt?: boolean
     members?: boolean | ShoppingRoom$membersArgs<ExtArgs>
     items?: boolean | ShoppingRoom$itemsArgs<ExtArgs>
@@ -44902,6 +44910,7 @@ export namespace Prisma {
     creatorId?: boolean
     splitMode?: boolean
     isActive?: boolean
+    expiresAt?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["shoppingRoom"]>
 
@@ -44910,6 +44919,7 @@ export namespace Prisma {
     creatorId?: boolean
     splitMode?: boolean
     isActive?: boolean
+    expiresAt?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["shoppingRoom"]>
 
@@ -44918,10 +44928,11 @@ export namespace Prisma {
     creatorId?: boolean
     splitMode?: boolean
     isActive?: boolean
+    expiresAt?: boolean
     createdAt?: boolean
   }
 
-  export type ShoppingRoomOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "creatorId" | "splitMode" | "isActive" | "createdAt", ExtArgs["result"]["shoppingRoom"]>
+  export type ShoppingRoomOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "creatorId" | "splitMode" | "isActive" | "expiresAt" | "createdAt", ExtArgs["result"]["shoppingRoom"]>
   export type ShoppingRoomInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     members?: boolean | ShoppingRoom$membersArgs<ExtArgs>
     items?: boolean | ShoppingRoom$itemsArgs<ExtArgs>
@@ -44945,6 +44956,7 @@ export namespace Prisma {
       creatorId: number
       splitMode: string
       isActive: boolean
+      expiresAt: Date | null
       createdAt: Date
     }, ExtArgs["result"]["shoppingRoom"]>
     composites: {}
@@ -45377,6 +45389,7 @@ export namespace Prisma {
     readonly creatorId: FieldRef<"ShoppingRoom", 'Int'>
     readonly splitMode: FieldRef<"ShoppingRoom", 'String'>
     readonly isActive: FieldRef<"ShoppingRoom", 'Boolean'>
+    readonly expiresAt: FieldRef<"ShoppingRoom", 'DateTime'>
     readonly createdAt: FieldRef<"ShoppingRoom", 'DateTime'>
   }
     
@@ -52243,6 +52256,7 @@ export namespace Prisma {
     creatorId: 'creatorId',
     splitMode: 'splitMode',
     isActive: 'isActive',
+    expiresAt: 'expiresAt',
     createdAt: 'createdAt'
   };
 
@@ -55157,6 +55171,7 @@ export namespace Prisma {
     creatorId?: IntFilter<"ShoppingRoom"> | number
     splitMode?: StringFilter<"ShoppingRoom"> | string
     isActive?: BoolFilter<"ShoppingRoom"> | boolean
+    expiresAt?: DateTimeNullableFilter<"ShoppingRoom"> | Date | string | null
     createdAt?: DateTimeFilter<"ShoppingRoom"> | Date | string
     members?: RoomMemberListRelationFilter
     items?: RoomItemListRelationFilter
@@ -55169,6 +55184,7 @@ export namespace Prisma {
     creatorId?: SortOrder
     splitMode?: SortOrder
     isActive?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     members?: RoomMemberOrderByRelationAggregateInput
     items?: RoomItemOrderByRelationAggregateInput
@@ -55184,6 +55200,7 @@ export namespace Prisma {
     creatorId?: IntFilter<"ShoppingRoom"> | number
     splitMode?: StringFilter<"ShoppingRoom"> | string
     isActive?: BoolFilter<"ShoppingRoom"> | boolean
+    expiresAt?: DateTimeNullableFilter<"ShoppingRoom"> | Date | string | null
     createdAt?: DateTimeFilter<"ShoppingRoom"> | Date | string
     members?: RoomMemberListRelationFilter
     items?: RoomItemListRelationFilter
@@ -55196,6 +55213,7 @@ export namespace Prisma {
     creatorId?: SortOrder
     splitMode?: SortOrder
     isActive?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: ShoppingRoomCountOrderByAggregateInput
     _avg?: ShoppingRoomAvgOrderByAggregateInput
@@ -55212,6 +55230,7 @@ export namespace Prisma {
     creatorId?: IntWithAggregatesFilter<"ShoppingRoom"> | number
     splitMode?: StringWithAggregatesFilter<"ShoppingRoom"> | string
     isActive?: BoolWithAggregatesFilter<"ShoppingRoom"> | boolean
+    expiresAt?: DateTimeNullableWithAggregatesFilter<"ShoppingRoom"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ShoppingRoom"> | Date | string
   }
 
@@ -58351,6 +58370,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     members?: RoomMemberCreateNestedManyWithoutRoomInput
     items?: RoomItemCreateNestedManyWithoutRoomInput
@@ -58363,6 +58383,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     members?: RoomMemberUncheckedCreateNestedManyWithoutRoomInput
     items?: RoomItemUncheckedCreateNestedManyWithoutRoomInput
@@ -58375,6 +58396,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: RoomMemberUpdateManyWithoutRoomNestedInput
     items?: RoomItemUpdateManyWithoutRoomNestedInput
@@ -58387,6 +58409,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: RoomMemberUncheckedUpdateManyWithoutRoomNestedInput
     items?: RoomItemUncheckedUpdateManyWithoutRoomNestedInput
@@ -58399,6 +58422,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -58407,6 +58431,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -58415,6 +58440,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -61183,6 +61209,7 @@ export namespace Prisma {
     creatorId?: SortOrder
     splitMode?: SortOrder
     isActive?: SortOrder
+    expiresAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -61195,6 +61222,7 @@ export namespace Prisma {
     creatorId?: SortOrder
     splitMode?: SortOrder
     isActive?: SortOrder
+    expiresAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -61203,6 +61231,7 @@ export namespace Prisma {
     creatorId?: SortOrder
     splitMode?: SortOrder
     isActive?: SortOrder
+    expiresAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -69127,6 +69156,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     members?: RoomMemberCreateNestedManyWithoutRoomInput
     items?: RoomItemCreateNestedManyWithoutRoomInput
@@ -69138,6 +69168,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     members?: RoomMemberUncheckedCreateNestedManyWithoutRoomInput
     items?: RoomItemUncheckedCreateNestedManyWithoutRoomInput
@@ -69377,6 +69408,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: RoomMemberUpdateManyWithoutRoomNestedInput
     items?: RoomItemUpdateManyWithoutRoomNestedInput
@@ -69388,6 +69420,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: RoomMemberUncheckedUpdateManyWithoutRoomNestedInput
     items?: RoomItemUncheckedUpdateManyWithoutRoomNestedInput
@@ -72364,6 +72397,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     items?: RoomItemCreateNestedManyWithoutRoomInput
     comments?: RoomCommentCreateNestedManyWithoutRoomInput
@@ -72375,6 +72409,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     items?: RoomItemUncheckedCreateNestedManyWithoutRoomInput
     comments?: RoomCommentUncheckedCreateNestedManyWithoutRoomInput
@@ -72402,6 +72437,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: RoomItemUpdateManyWithoutRoomNestedInput
     comments?: RoomCommentUpdateManyWithoutRoomNestedInput
@@ -72413,6 +72449,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: RoomItemUncheckedUpdateManyWithoutRoomNestedInput
     comments?: RoomCommentUncheckedUpdateManyWithoutRoomNestedInput
@@ -72424,6 +72461,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     members?: RoomMemberCreateNestedManyWithoutRoomInput
     comments?: RoomCommentCreateNestedManyWithoutRoomInput
@@ -72435,6 +72473,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     members?: RoomMemberUncheckedCreateNestedManyWithoutRoomInput
     comments?: RoomCommentUncheckedCreateNestedManyWithoutRoomInput
@@ -72598,6 +72637,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: RoomMemberUpdateManyWithoutRoomNestedInput
     comments?: RoomCommentUpdateManyWithoutRoomNestedInput
@@ -72609,6 +72649,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: RoomMemberUncheckedUpdateManyWithoutRoomNestedInput
     comments?: RoomCommentUncheckedUpdateManyWithoutRoomNestedInput
@@ -72768,6 +72809,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     members?: RoomMemberCreateNestedManyWithoutRoomInput
     items?: RoomItemCreateNestedManyWithoutRoomInput
@@ -72779,6 +72821,7 @@ export namespace Prisma {
     creatorId: number
     splitMode?: string
     isActive?: boolean
+    expiresAt?: Date | string | null
     createdAt?: Date | string
     members?: RoomMemberUncheckedCreateNestedManyWithoutRoomInput
     items?: RoomItemUncheckedCreateNestedManyWithoutRoomInput
@@ -72806,6 +72849,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: RoomMemberUpdateManyWithoutRoomNestedInput
     items?: RoomItemUpdateManyWithoutRoomNestedInput
@@ -72817,6 +72861,7 @@ export namespace Prisma {
     creatorId?: IntFieldUpdateOperationsInput | number
     splitMode?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: RoomMemberUncheckedUpdateManyWithoutRoomNestedInput
     items?: RoomItemUncheckedUpdateManyWithoutRoomNestedInput
