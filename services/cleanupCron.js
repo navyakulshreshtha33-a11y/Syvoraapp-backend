@@ -315,7 +315,7 @@ async function cleanupExpiredTryOns(externalPrisma = null, externalResend = null
         const tenDaysFromNowEnd = new Date(tenDaysFromNowStart);
         tenDaysFromNowEnd.setHours(23, 59, 59, 999);
 
-        const upcomingEvents = await prisma.calendarEvent.findMany({
+        const upcomingEvents = await prisma.eventPlanner.findMany({
           where: {
             eventDate: {
               gte: tenDaysFromNowStart,
@@ -332,11 +332,11 @@ async function cleanupExpiredTryOns(externalPrisma = null, externalResend = null
               await resend.emails.send({
                 from: "Syvora Events <onboarding@resend.dev>",
                 to: [event.user.email],
-                subject: `✨ Ready for your ${event.title}? Only 10 Days Left!`,
+                subject: `✨ Ready for your ${event.eventName}? Only 10 Days Left!`,
                 html: `
                   <div style="font-family: Arial, sans-serif; padding: 20px; color: #3D2B1F; background: #FAF7F2; border-radius: 10px;">
                     <h2 style="color: #4A3024;">Hi ${event.user.profile?.name || 'there'}!</h2>
-                    <p>Just a quick reminder that your event <strong>"${event.title}"</strong> is coming up on <strong>${new Date(event.eventDate).toDateString()}</strong>!</p>
+                    <p>Just a quick reminder that your event <strong>"${event.eventName}"</strong> is coming up on <strong>${new Date(event.eventDate).toDateString()}</strong>!</p>
                     <p>It's just 10 days away. If you haven't sorted out your outfit yet, now is the perfect time to explore Syvora's latest collections.</p>
                     <p>Don't wait till the last minute!</p>
                     <a href="https://syvora.in" style="display: inline-block; padding: 10px 20px; background-color: #4A3024; color: #FFF; text-decoration: none; border-radius: 5px; margin-top: 10px;">Shop Your Look Now</a>
@@ -345,12 +345,12 @@ async function cleanupExpiredTryOns(externalPrisma = null, externalResend = null
                 `
               });
 
-              await prisma.calendarEvent.update({
+              await prisma.eventPlanner.update({
                 where: { id: event.id },
                 data: { reminderSent: true }
               });
 
-              console.log(`[CRON] Event Reminder Sent to ${event.user.email} for ${event.title}`);
+              console.log(`[CRON] Event Reminder Sent to ${event.user.email} for ${event.eventName}`);
             } catch (mailErr) {
               console.error(`[CRON] Failed to send event reminder for Event ID ${event.id}:`, mailErr.message);
             }

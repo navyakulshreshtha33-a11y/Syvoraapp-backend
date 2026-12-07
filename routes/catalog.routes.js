@@ -3023,28 +3023,47 @@ module.exports = (prisma, verifyAdmin, transporter) => {
   });
 
   router.delete('/products/:id', verifyAdmin, async (req, res) => {
-    try {
-      const productId = parsePositiveIntId(req.params.id);
-      if (!productId) return res.status(400).json({ error: 'Invalid ID' });
-      const existing = await prisma.product.findUnique({ where: { id: productId }, include: { images: true } });
-      if (!existing) return res.status(404).json({ error: 'Product not found' });
-      for (const img of existing.images) {
-        if (img.publicId) {
-          try {
-            await cloudinary.uploader.destroy(img.publicId);
-          } catch (e) {}
+  try {
+    const productId = parsePositiveIntId(req.params.id);
+    if (!productId) return res.status(400).json({ error: 'Invalid ID' });
+
+    const existing = await prisma.product.findUnique({
+      where: { id: productId },
+      include: { images: true },
+    });
+    if (!existing) return res.status(404).json({ error: 'Product not found' });
+
+    for (const img of existing.images || []) {
+      if (img?.publicId) {
+        try {
+          await cloudinary.uploader.destroy(img.publicId);
+        } catch (e) {
+          console.error('Cloudinary destroy warning:', e?.message || e);
         }
       }
-      await prisma.productImage.deleteMany({ where: { productId } });
-      await prisma.productSizeChart.deleteMany({ where: { productId } });
-      await prisma.stockNotification.deleteMany({ where: { productId } });
-      await prisma.product.delete({ where: { id: productId } });
-      res.json({ message: 'Product deleted!' });
-    } catch (error) {
-      if (isTokenError(error)) return res.status(401).json({ error: 'Unauthorized' });
-      res.status(500).json({ error: 'Internal Server Error' });
     }
-  });
+
+    await prisma.$transaction(async (tx) => {
+      await tx.roomItem.deleteMany({ where: { productId } });
+      await tx.productImage.deleteMany({ where: { productId } });
+      await tx.productSizeChart.deleteMany({ where: { productId } });
+      await tx.stockNotification.deleteMany({ where: { productId } });
+      await tx.product.delete({ where: { id: productId } });
+    });
+
+    res.json({ message: 'Product deleted!' });
+  } catch (error) {
+    if (isTokenError(error)) return res.status(401).json({ error: 'Unauthorized' });
+    console.error('DELETE PRODUCT ERROR:', error);
+    if (error?.code === 'P2025') {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+    if (error?.code === 'P2003') {
+      return res.status(409).json({ error: 'Product is still referenced by another record' });
+    }
+    res.status(500).json({ error: error?.message || 'Internal Server Error' });
+  }
+});
 
   return router;
 };
