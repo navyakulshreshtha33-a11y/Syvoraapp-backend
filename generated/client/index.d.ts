@@ -50455,6 +50455,7 @@ export namespace Prisma {
     type: string | null
     reason: string | null
     note: string | null
+    unboxingVideoUrl: string | null
     exchangeSize: string | null
     quantity: number | null
     refundAmount: number | null
@@ -50479,6 +50480,7 @@ export namespace Prisma {
     type: string | null
     reason: string | null
     note: string | null
+    unboxingVideoUrl: string | null
     exchangeSize: string | null
     quantity: number | null
     refundAmount: number | null
@@ -50504,6 +50506,7 @@ export namespace Prisma {
     reason: number
     note: number
     proofImages: number
+    unboxingVideoUrl: number
     exchangeSize: number
     quantity: number
     refundAmount: number
@@ -50549,6 +50552,7 @@ export namespace Prisma {
     type?: true
     reason?: true
     note?: true
+    unboxingVideoUrl?: true
     exchangeSize?: true
     quantity?: true
     refundAmount?: true
@@ -50573,6 +50577,7 @@ export namespace Prisma {
     type?: true
     reason?: true
     note?: true
+    unboxingVideoUrl?: true
     exchangeSize?: true
     quantity?: true
     refundAmount?: true
@@ -50598,6 +50603,7 @@ export namespace Prisma {
     reason?: true
     note?: true
     proofImages?: true
+    unboxingVideoUrl?: true
     exchangeSize?: true
     quantity?: true
     refundAmount?: true
@@ -50711,6 +50717,7 @@ export namespace Prisma {
     reason: string
     note: string | null
     proofImages: string[]
+    unboxingVideoUrl: string | null
     exchangeSize: string | null
     quantity: number
     refundAmount: number
@@ -50756,6 +50763,7 @@ export namespace Prisma {
     reason?: boolean
     note?: boolean
     proofImages?: boolean
+    unboxingVideoUrl?: boolean
     exchangeSize?: boolean
     quantity?: boolean
     refundAmount?: boolean
@@ -50785,6 +50793,7 @@ export namespace Prisma {
     reason?: boolean
     note?: boolean
     proofImages?: boolean
+    unboxingVideoUrl?: boolean
     exchangeSize?: boolean
     quantity?: boolean
     refundAmount?: boolean
@@ -50814,6 +50823,7 @@ export namespace Prisma {
     reason?: boolean
     note?: boolean
     proofImages?: boolean
+    unboxingVideoUrl?: boolean
     exchangeSize?: boolean
     quantity?: boolean
     refundAmount?: boolean
@@ -50843,6 +50853,7 @@ export namespace Prisma {
     reason?: boolean
     note?: boolean
     proofImages?: boolean
+    unboxingVideoUrl?: boolean
     exchangeSize?: boolean
     quantity?: boolean
     refundAmount?: boolean
@@ -50860,7 +50871,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ReturnRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderId" | "orderItemId" | "userId" | "type" | "reason" | "note" | "proofImages" | "exchangeSize" | "quantity" | "refundAmount" | "status" | "paymentMode" | "payoutMethod" | "payoutDetails" | "gatewayRefundId" | "refundRef" | "adminNote" | "rejectionReason" | "requestedAt" | "approvedAt" | "completedAt" | "updatedAt", ExtArgs["result"]["returnRequest"]>
+  export type ReturnRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderId" | "orderItemId" | "userId" | "type" | "reason" | "note" | "proofImages" | "unboxingVideoUrl" | "exchangeSize" | "quantity" | "refundAmount" | "status" | "paymentMode" | "payoutMethod" | "payoutDetails" | "gatewayRefundId" | "refundRef" | "adminNote" | "rejectionReason" | "requestedAt" | "approvedAt" | "completedAt" | "updatedAt", ExtArgs["result"]["returnRequest"]>
   export type ReturnRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OrderDefaultArgs<ExtArgs>
     orderItem?: boolean | OrderItemDefaultArgs<ExtArgs>
@@ -50893,6 +50904,7 @@ export namespace Prisma {
       reason: string
       note: string | null
       proofImages: string[]
+      unboxingVideoUrl: string | null
       exchangeSize: string | null
       quantity: number
       refundAmount: number
@@ -51342,6 +51354,7 @@ export namespace Prisma {
     readonly reason: FieldRef<"ReturnRequest", 'String'>
     readonly note: FieldRef<"ReturnRequest", 'String'>
     readonly proofImages: FieldRef<"ReturnRequest", 'String[]'>
+    readonly unboxingVideoUrl: FieldRef<"ReturnRequest", 'String'>
     readonly exchangeSize: FieldRef<"ReturnRequest", 'String'>
     readonly quantity: FieldRef<"ReturnRequest", 'Int'>
     readonly refundAmount: FieldRef<"ReturnRequest", 'Float'>
@@ -52337,6 +52350,7 @@ export namespace Prisma {
     reason: 'reason',
     note: 'note',
     proofImages: 'proofImages',
+    unboxingVideoUrl: 'unboxingVideoUrl',
     exchangeSize: 'exchangeSize',
     quantity: 'quantity',
     refundAmount: 'refundAmount',
@@ -55513,6 +55527,7 @@ export namespace Prisma {
     reason?: StringFilter<"ReturnRequest"> | string
     note?: StringNullableFilter<"ReturnRequest"> | string | null
     proofImages?: StringNullableListFilter<"ReturnRequest">
+    unboxingVideoUrl?: StringNullableFilter<"ReturnRequest"> | string | null
     exchangeSize?: StringNullableFilter<"ReturnRequest"> | string | null
     quantity?: IntFilter<"ReturnRequest"> | number
     refundAmount?: FloatFilter<"ReturnRequest"> | number
@@ -55542,6 +55557,7 @@ export namespace Prisma {
     reason?: SortOrder
     note?: SortOrderInput | SortOrder
     proofImages?: SortOrder
+    unboxingVideoUrl?: SortOrderInput | SortOrder
     exchangeSize?: SortOrderInput | SortOrder
     quantity?: SortOrder
     refundAmount?: SortOrder
@@ -55574,6 +55590,7 @@ export namespace Prisma {
     reason?: StringFilter<"ReturnRequest"> | string
     note?: StringNullableFilter<"ReturnRequest"> | string | null
     proofImages?: StringNullableListFilter<"ReturnRequest">
+    unboxingVideoUrl?: StringNullableFilter<"ReturnRequest"> | string | null
     exchangeSize?: StringNullableFilter<"ReturnRequest"> | string | null
     quantity?: IntFilter<"ReturnRequest"> | number
     refundAmount?: FloatFilter<"ReturnRequest"> | number
@@ -55603,6 +55620,7 @@ export namespace Prisma {
     reason?: SortOrder
     note?: SortOrderInput | SortOrder
     proofImages?: SortOrder
+    unboxingVideoUrl?: SortOrderInput | SortOrder
     exchangeSize?: SortOrderInput | SortOrder
     quantity?: SortOrder
     refundAmount?: SortOrder
@@ -55637,6 +55655,7 @@ export namespace Prisma {
     reason?: StringWithAggregatesFilter<"ReturnRequest"> | string
     note?: StringNullableWithAggregatesFilter<"ReturnRequest"> | string | null
     proofImages?: StringNullableListFilter<"ReturnRequest">
+    unboxingVideoUrl?: StringNullableWithAggregatesFilter<"ReturnRequest"> | string | null
     exchangeSize?: StringNullableWithAggregatesFilter<"ReturnRequest"> | string | null
     quantity?: IntWithAggregatesFilter<"ReturnRequest"> | number
     refundAmount?: FloatWithAggregatesFilter<"ReturnRequest"> | number
@@ -58687,6 +58706,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -58716,6 +58736,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -58738,6 +58759,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -58767,6 +58789,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -58793,6 +58816,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -58815,6 +58839,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -58841,6 +58866,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -61433,6 +61459,7 @@ export namespace Prisma {
     reason?: SortOrder
     note?: SortOrder
     proofImages?: SortOrder
+    unboxingVideoUrl?: SortOrder
     exchangeSize?: SortOrder
     quantity?: SortOrder
     refundAmount?: SortOrder
@@ -61467,6 +61494,7 @@ export namespace Prisma {
     type?: SortOrder
     reason?: SortOrder
     note?: SortOrder
+    unboxingVideoUrl?: SortOrder
     exchangeSize?: SortOrder
     quantity?: SortOrder
     refundAmount?: SortOrder
@@ -61491,6 +61519,7 @@ export namespace Prisma {
     type?: SortOrder
     reason?: SortOrder
     note?: SortOrder
+    unboxingVideoUrl?: SortOrder
     exchangeSize?: SortOrder
     quantity?: SortOrder
     refundAmount?: SortOrder
@@ -65269,6 +65298,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -65296,6 +65326,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -65825,6 +65856,7 @@ export namespace Prisma {
     reason?: StringFilter<"ReturnRequest"> | string
     note?: StringNullableFilter<"ReturnRequest"> | string | null
     proofImages?: StringNullableListFilter<"ReturnRequest">
+    unboxingVideoUrl?: StringNullableFilter<"ReturnRequest"> | string | null
     exchangeSize?: StringNullableFilter<"ReturnRequest"> | string | null
     quantity?: IntFilter<"ReturnRequest"> | number
     refundAmount?: FloatFilter<"ReturnRequest"> | number
@@ -69321,6 +69353,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -69348,6 +69381,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -69717,6 +69751,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -69744,6 +69779,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -73600,6 +73636,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -73984,6 +74021,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -74011,6 +74049,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -74036,6 +74075,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -75253,6 +75293,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -75300,6 +75341,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -75327,6 +75369,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -75352,6 +75395,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -75377,6 +75421,7 @@ export namespace Prisma {
     reason: string
     note?: string | null
     proofImages?: ReturnRequestCreateproofImagesInput | string[]
+    unboxingVideoUrl?: string | null
     exchangeSize?: string | null
     quantity?: number
     refundAmount?: number
@@ -75399,6 +75444,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -75426,6 +75472,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number
@@ -75451,6 +75498,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     proofImages?: ReturnRequestUpdateproofImagesInput | string[]
+    unboxingVideoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     exchangeSize?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
     refundAmount?: FloatFieldUpdateOperationsInput | number

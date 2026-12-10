@@ -553,6 +553,7 @@ exports.Prisma.ReturnRequestScalarFieldEnum = {
   reason: 'reason',
   note: 'note',
   proofImages: 'proofImages',
+  unboxingVideoUrl: 'unboxingVideoUrl',
   exchangeSize: 'exchangeSize',
   quantity: 'quantity',
   refundAmount: 'refundAmount',

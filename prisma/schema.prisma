@@ -373,7 +373,7 @@ model StoreConfig {
   gstRate               Float    @default(5.0)
   deliveryFee           Float    @default(49.0)
   freeDeliveryThreshold Float    @default(999.0)
-  codFee                Float    @default(0.0)
+  codFee                Float    @default(10.0)
   updatedAt             DateTime @updatedAt
 }
 
@@ -624,29 +624,30 @@ model Notification {
 // Policy: Damaged item -> REFUND | Other reasons -> EXCHANGE
 // ==========================================
 model ReturnRequest {
-  id              Int       @id @default(autoincrement())
-  orderId         Int
-  orderItemId     Int
-  userId          Int
-  type            String
-  reason          String
-  note            String?
-  proofImages     String[]
-  exchangeSize    String?
-  quantity        Int       @default(1)
-  refundAmount    Float     @default(0)
-  status          String    @default("REQUESTED")
-  paymentMode     String    @default("ORIGINAL")
-  payoutMethod    String?
-  payoutDetails   Json?
-  gatewayRefundId String?
-  refundRef       String?
-  adminNote       String?
-  rejectionReason String?
-  requestedAt     DateTime  @default(now())
-  approvedAt      DateTime?
-  completedAt     DateTime?
-  updatedAt       DateTime  @updatedAt
+  id               Int       @id @default(autoincrement())
+  orderId          Int
+  orderItemId      Int
+  userId           Int
+  type             String
+  reason           String
+  note             String?
+  proofImages      String[]
+  unboxingVideoUrl String?
+  exchangeSize     String?
+  quantity         Int       @default(1)
+  refundAmount     Float     @default(0)
+  status           String    @default("REQUESTED")
+  paymentMode      String    @default("ORIGINAL")
+  payoutMethod     String?
+  payoutDetails    Json?
+  gatewayRefundId  String?
+  refundRef        String?
+  adminNote        String?
+  rejectionReason  String?
+  requestedAt      DateTime  @default(now())
+  approvedAt       DateTime?
+  completedAt      DateTime?
+  updatedAt        DateTime  @updatedAt
 
   order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
   orderItem OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
